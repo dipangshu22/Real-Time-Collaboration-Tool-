@@ -1,0 +1,81 @@
+{
+  "theme": "LIGHT",
+  "archetype": "Archetype 3 (Pastel & Soft) mixed with Neo-Brutalism",
+  "design_philosophy": "Tactile Softness meets Brutalist Utility. The app is a functional workspace. We reject glassmorphism and soft shadows. Every element must be raw, physical, and clearly delineated with hard black borders, vibrant pastel accents, and mono-spaced fonts that emphasize 'work-in-progress' collaboration.",
+  "colors": {
+    "background": {
+      "primary": "#FDFBF7",
+      "secondary": "#FFFFFF",
+      "canvas": "#F4F0EA"
+    },
+    "text": {
+      "primary": "#000000",
+      "secondary": "#333333",
+      "muted": "#666666"
+    },
+    "border": {
+      "default": "#000000"
+    },
+    "accents": {
+      "cursor_1": "#FF4D4D",
+      "cursor_2": "#3B82F6",
+      "cursor_3": "#A7F3D0",
+      "cursor_4": "#FF9B71",
+      "selection": "#DDD6FE"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Archivo",
+      "body": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm tracking-[0.2em] uppercase font-bold"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_system": "Generous spacing. p-6, p-8, p-12.",
+    "grid_modes": {
+      "landing": "Tetris grid with wide gaps (gap-8), overlapping brutalist shapes.",
+      "workspace": "Split-pane layout. Left 30% Notes (dense, strict grid), Right 70% Canvas (infinite, dotted)."
+    },
+    "canvas_background_css": "background-image: radial-gradient(#000000 1px, transparent 1px); background-size: 24px 24px; opacity: 0.1;"
+  },
+  "surfaces_and_components": {
+    "surface_style": "Neo-Brutalist",
+    "card": "bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none",
+    "button": "bg-black text-white border-2 border-black font-bold uppercase tracking-wider px-6 py-3 hover:bg-[#FF4D4D] hover:text-black hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-colors",
+    "inputs": "bg-white border-2 border-black px-4 py-3 focus:outline-none focus:ring-0 focus:border-[#3B82F6] focus:shadow-[4px_4px_0px_0px_rgba(59,130,246,1)]",
+    "cursors": "Absolute positioned SVG cursor with user name badge. Badge is solid color, 1px black border, black text."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Hard transitions. Buttons translate-y-[2px] translate-x-[2px] and reduce shadow to simulate physical pressing on active.",
+    "transitions": "transition-all duration-150 ease-in-out",
+    "real_time": "Live cursors must have framer-motion for smooth movement. All other UI elements stay rigid."
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "style": "stroke-width 2.5, solid lines, no delicate thin icons."
+  },
+  "media": {
+    "hero_image": {
+      "url": "https://images.unsplash.com/photo-1688141585146-1fb4a1358c87?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwyfHxjcmVhdGl2ZSUyMGFic3RyYWN0JTIwc2hhcGVzfGVufDB8fHx8MTc3NTAzNjE3MHww&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract geometric shapes (green/orange) to be used on the landing page as a decorative brutalist element.",
+      "category": "hero"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Implement the landing page with a stark, neo-brutalist aesthetic. The user should just enter a room ID or click 'Create Room'.",
+    "For the workspace layout, use a flex/grid setup. Notes on the left (or side panel), Canvas taking up the remaining space.",
+    "Implement the Canvas background using pure CSS radial-gradient dots.",
+    "Import Archivo and JetBrains Mono from Google Fonts.",
+    "Every interactive element (button, input, canvas tool) MUST have a data-testid attribute.",
+    "Do NOT use soft drop shadows (shadow-md, shadow-lg). ONLY use hard neo-brutalist shadows (shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]).",
+    "Use framer-motion strictly for cursor interpolation/movement. Provide JavaScript files (.js/.jsx) as React is used.",
+    "Include 'lucide-react' for all icons."
+  ]
+}
