@@ -224,7 +224,8 @@ async def root():
 
 @api_router.post("/rooms", response_model=RoomCreateResponse)
 async def create_room(payload: RoomCreateRequest):
-    room_id = (payload.room_id or str(uuid.uuid4())[:8]).strip()
+    requested_room_id = (payload.room_id or "").strip()
+    room_id = requested_room_id if requested_room_id else str(uuid.uuid4())[:8]
     await load_room_state(room_id)
     await persist_room_state(room_id)
     return RoomCreateResponse(

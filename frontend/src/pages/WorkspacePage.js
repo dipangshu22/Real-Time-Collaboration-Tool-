@@ -197,8 +197,13 @@ export default function WorkspacePage() {
 
   const copyRoomLink = async () => {
     const link = `${window.location.origin}/room/${roomId}`;
-    await navigator.clipboard.writeText(link);
-    toast.success("Room link copied to clipboard.");
+    try {
+      await navigator.clipboard.writeText(link);
+      toast.success("Room link copied to clipboard.");
+    } catch (error) {
+      console.error("Clipboard write failed", error);
+      toast.error("Clipboard access was blocked. Please copy the URL from the browser bar.");
+    }
   };
 
   return (
